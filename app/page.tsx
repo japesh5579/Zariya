@@ -2,26 +2,25 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Intro from "@/components/Intro";
 import Process from "@/components/Process";
+import Goals from "@/components/Goals";
+import PhoneReel from "@/components/PhoneReel";
 import Motion from "@/components/Motion";
 import ServiceList from "@/components/ServiceList";
 import ContactForm from "@/components/ContactForm";
 import { SITE } from "@/lib/site";
 
-import hero from "@/public/img/hero.jpg";
 import cafe from "@/public/img/cafe.jpg";
 import fashion from "@/public/img/fashion.jpg";
 import beauty from "@/public/img/beauty.jpg";
 import home from "@/public/img/home.jpg";
-import seaside from "@/public/img/seaside.jpg";
-import editorial from "@/public/img/editorial.jpg";
-import lifestyle from "@/public/img/lifestyle.jpg";
+import camera from "@/public/img/camera.jpg";
 import creator from "@/public/img/creator.jpg";
 
 const sectors = [
-  { img: cafe, alt: "Friends raising cups of coffee", title: "Cafés & restaurants", sub: "Cafés, bakeries, fine dining", tall: true },
-  { img: fashion, alt: "Neutral garments hanging on a rail", title: "Fashion & labels", sub: "Boutiques, designers, D2C" },
-  { img: beauty, alt: "Makeup being applied", title: "Beauty & wellness", sub: "Salons, clinics, studios" },
-  { img: home, alt: "A warm, plant-filled living room", title: "Homes & living", sub: "Interiors, real estate, décor", tall: true },
+  { img: cafe, alt: "Friends raising cups of coffee", title: "Cafés & restaurants", sub: "Cafés, bakeries, fine dining", note: "come hungry", cap: "Weekend brunch spot unlocked 🥞", likes: "12.4K", tall: true },
+  { img: fashion, alt: "Neutral garments hanging on a rail", title: "Fashion & labels", sub: "Boutiques, designers, D2C", note: "wear it twice", cap: "One kurta, three looks 🤍", likes: "7.8K" },
+  { img: beauty, alt: "Makeup being applied", title: "Beauty & wellness", sub: "Salons, clinics, studios", note: "glow check", cap: "Bridal glow in 10 minutes ✨", likes: "9.1K" },
+  { img: home, alt: "A warm, plant-filled living room", title: "Homes & living", sub: "Interiors, real estate, décor", note: "make it home", cap: "Small flat, big makeover 🪴", likes: "5.6K", tall: true },
 ];
 
 /** Splits a phrase into words that rise in one after another. */
@@ -61,6 +60,35 @@ const marquee = [
   "Wellness studios", "Weddings", "Jewellery", "Lifestyle brands",
 ];
 
+const shifts: [string, string][] = [
+  ["more trust.", "less noise."],
+  ["more faces.", "fewer ads."],
+  ["more local.", "less scripted."],
+  ["more listening.", "less shouting."],
+];
+
+const creatorSteps = [
+  ["Say hello", "Send your handle. Every size is welcome, from 2,000 followers up."],
+  ["Get matched", "We bring you brands that suit your page, not whoever pays first."],
+  ["Create your way", "A clear brief, then your voice. No scripts read to camera."],
+  ["Get paid on time", "Agreed upfront, paid when promised. Every single time."],
+];
+
+const faqs = [
+  ["How do you choose creators?",
+    "We look at who follows them, not just how many. Real comments, steady views, an audience in the right city and a style that fits your brand. Then we check their past collaborations before we suggest them."],
+  ["What budget do we need?",
+    "Less than most brands expect. Several smaller creators often do more than one big name, so we plan around the budget you have and show you what it can buy before anything starts."],
+  ["Paid or barter: what works?",
+    "Both, depending on the creator and the product. Barter suits smaller creators and products people love to try; paid work gets you firmer timelines and usage rights. We advise you on each one."],
+  ["How do we know it worked?",
+    "Every campaign ends with a plain report: reach, views, saves, shares, clicks, and sales through creator codes or links where you sell online. Plus what we would change next time."],
+  ["Do you only work in the tricity?",
+    "We are based in the Chandigarh tricity and know its creators best, but we work with brands and creators anywhere in India."],
+  ["How soon can a campaign go live?",
+    "Usually within two to three weeks of our first conversation. If you have a launch or festival date, tell us early and we will plan back from it."],
+];
+
 function Label({ n, children }: { n: string; children: React.ReactNode }) {
   return <div className="label reveal"><span className="num">{n}</span> {children}</div>;
 }
@@ -76,27 +104,43 @@ export default function Home() {
       <main id="top">
         {/* HERO */}
         <section className="hero">
-          <div className="hero-media" data-parallax="0.18">
-            <Image
-              src={hero}
-              alt="Woman in a red polka-dot dress walking through a golden field"
-              fill
-              preload
-              placeholder="blur"
-              sizes="100vw"
-              className="hero-img"
-            />
-          </div>
-          <div className="hero-shade" />
-          <div className="wrap hero-content">
-            <p className="eyebrow">Influencer marketing studio</p>
-            <h1>
-              <Words text="The quiet medium between a brand and the people" />
-              <em><Words text="who come to love it." start={9} /></em>
-            </h1>
-            <div className="hero-actions">
-              <a href="#contact" className="btn btn-light">Start a project</a>
-              <a href="#creators" className="link-arrow" data-enquiry="creator">Join as a creator</a>
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="wrap hero-grid">
+            <div className="hero-content">
+              <p className="eyebrow">Influencer marketing studio · Chandigarh tricity</p>
+              <h1>
+                <Words text="We connect brands with creators" />
+                <em><Words text="people already trust." start={5} /></em>
+              </h1>
+              <p className="hero-sub">Creator campaigns, Reels and launches for cafés, fashion, beauty and lifestyle brands.</p>
+              <div className="hero-actions">
+                <a href="#contact" className="btn btn-light">Start a project</a>
+                <a href="#creators" className="link-arrow" data-enquiry="creator">Join as a creator</a>
+              </div>
+            </div>
+            <div className="hero-phones" aria-hidden="true">
+              <PhoneReel
+                img={beauty} alt="" handle="@yourcreator" likes="9.1K" comments="246"
+                caption="Bridal glow in 10 minutes ✨ full routine below" className="hp hp-1" sizes="220px"
+              />
+              <PhoneReel
+                img={cafe} alt="" handle="@yourcreator" likes="12.4K" comments="318"
+                caption="Found my new Sunday spot ☕ the hazelnut latte is unreal" className="hp hp-2" sizes="260px"
+              />
+              <PhoneReel
+                img={fashion} alt="" handle="@yourcreator" likes="7.8K" comments="189"
+                caption="3 ways to wear one kurta set 🤍" className="hp hp-3" sizes="220px"
+              />
+              <div className="hero-card">
+                <p className="hero-card-k">Creator matched <span>✓</span></p>
+                <p className="hero-card-n">Food &amp; cafés · Tricity</p>
+                <dl>
+                  <div><dt>Followers</dt><dd>18K</dd></div>
+                  <div><dt>Engagement</dt><dd>6.8%</dd></div>
+                  <div><dt>Local audience</dt><dd>72%</dd></div>
+                </dl>
+              </div>
+              <p className="hand hero-hand">this is what we make ↓</p>
             </div>
           </div>
           <div className="wrap hero-foot">
@@ -113,17 +157,46 @@ export default function Home() {
           </div>
         </section>
 
+        {/* STATEMENT */}
+        <section className="statement">
+          <div className="wrap">
+            <h2 className="statement-title reveal">
+              <span className="statement-muted">
+                Not just{" "}
+                <span className="strike">
+                  followers.
+                  <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M4 28C62 12 150 32 296 10" pathLength={1} />
+                  </svg>
+                </span>
+              </span>
+              <br />
+              <em>Real influence.</em>
+            </h2>
+            <p className="hand statement-note reveal">the kind people actually act on ↓</p>
+            <ul className="shifts reveal" aria-label="What changes with Zariya">
+              {shifts.map(([more, less]) => (
+                <li key={more}><span>{more}</span><span>{less}</span></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* STUDIO */}
         <section className="studio" id="studio">
           <div className="wrap studio-grid">
             <div className="studio-visual">
               <figure className="studio-main mask">
-                <Image src={editorial} alt="Woman in a soft coat walking through a stone arcade" placeholder="blur" sizes="(max-width: 980px) 80vw, 34vw" />
+                <Image src={camera} alt="A creator holding a camera up to the sun" placeholder="blur" sizes="(max-width: 980px) 80vw, 34vw" />
               </figure>
-              <figure className="studio-inset mask">
-                <Image src={lifestyle} alt="Knitwear, denim and tulips laid out on linen" placeholder="blur" sizes="(max-width: 980px) 40vw, 16vw" />
-              </figure>
-              <p className="studio-caption reveal">Est. 2026 &nbsp;—&nbsp; Creator-led since day one</p>
+              <div className="studio-inset">
+                <PhoneReel
+                  img={fashion} alt="A creator's Reel styling a new collection" handle="@yourcreator"
+                  likes="8.9K" comments="204" caption="3 ways to wear one kurta set 🤍 which is your fave?"
+                  sizes="(max-width: 980px) 40vw, 16vw"
+                />
+              </div>
+              <p className="studio-caption reveal">Est. 2026 &nbsp;—&nbsp; Creators, Reels &amp; real reach</p>
             </div>
 
             <div className="studio-copy">
@@ -183,9 +256,10 @@ export default function Home() {
             </div>
             <div className="sector-grid">
               {sectors.map((s) => (
-                <figure key={s.title} className={`sector${s.tall ? " tall" : ""}`}>
-                  <div className="frame mask">
-                    <Image src={s.img} alt={s.alt} placeholder="blur" sizes="(max-width: 980px) 50vw, 25vw" />
+                <figure key={s.title} className="sector">
+                  <div className="sector-media reveal">
+                    <PhoneReel img={s.img} alt={s.alt} handle="@yourcreator" likes={s.likes} comments="214" caption={s.cap} sizes="(max-width: 980px) 45vw, 22vw" />
+                    <span className="sticker" aria-hidden="true">{s.note}</span>
                   </div>
                   <figcaption className="reveal"><span>{s.title}</span><small>{s.sub}</small></figcaption>
                 </figure>
@@ -194,12 +268,27 @@ export default function Home() {
           </div>
         </section>
 
+        {/* GOALS */}
+        <section className="goals-section" id="goals">
+          <div className="wrap goals-grid">
+            <div className="goals-intro">
+              <Label n="04">Campaigns</Label>
+              <h2 className="reveal">It starts with <em>what you want.</em></h2>
+              <p className="reveal">
+                Tell us what a good month looks like for your brand. Pick your goals and see how we would go about it.
+              </p>
+              <p className="hand goals-hint reveal" aria-hidden="true">pick a few →</p>
+            </div>
+            <Goals />
+          </div>
+        </section>
+
         {/* WHY INFLUENCE / WHY ZARIYA */}
         <section className="why" id="why">
           <div className="wrap">
             <div className="why-intro">
               <div>
-                <Label n="04">Why influence</Label>
+                <Label n="05">Why influence</Label>
                 <h2 className="reveal">People buy from people <em>they trust.</em></h2>
               </div>
               <p className="why-lede reveal">
@@ -242,8 +331,9 @@ export default function Home() {
           <div className="wrap">
             <div className="section-head split">
               <div>
-                <Label n="05">How we work</Label>
+                <Label n="06">How we work</Label>
                 <h2 className="reveal">A considered process, <em>start to finish</em></h2>
+                <p className="hand process-note reveal" aria-hidden="true">you&apos;ll always know what&apos;s next</p>
               </div>
               <p className="section-note reveal">
                 Every campaign follows the same four movements, so you always know what is happening, what comes next
@@ -262,38 +352,94 @@ export default function Home() {
 
         {/* MANIFESTO */}
         <section className="manifesto">
-          <div className="manifesto-inner">
-            <figure className="manifesto-img">
-              <div className="manifesto-layer" data-parallax="0.12">
-                <Image src={seaside} alt="Woman in a floral dress walking by the sea" placeholder="blur" fill sizes="(max-width: 980px) 100vw, 45vw" />
-              </div>
-            </figure>
+          <div className="wrap manifesto-inner">
             <blockquote className="reveal">
               <p>“People don&apos;t follow brands. They follow people they believe. Our work is simply to make that introduction.”</p>
               <cite>The Zariya studio</cite>
             </blockquote>
+            <div className="comments reveal" aria-label="What happens under a good creator post">
+              <p className="hand comments-note">what a good collab sounds like ↓</p>
+              <ul>
+                {[
+                  ["r", "where is this?? going this weekend"],
+                  ["a", "just ordered mine 🙌"],
+                  ["k", "need the link pls"],
+                  ["s", "your last rec was so good, trusting you on this one"],
+                  ["m", "tagging my sister, we're going"],
+                ].map(([i, t], n) => (
+                  <li key={t} style={{ "--i": n } as React.CSSProperties}>
+                    <span className="c-av" aria-hidden="true">{i}</span>
+                    <p><b>@follower</b> {t}</p>
+                    <span className="c-heart" aria-hidden="true">♥</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* CREATORS */}
         <section className="creators" id="creators">
           <div className="wrap creators-grid">
-            <figure className="creators-img mask">
-              <Image src={creator} alt="Portrait of a creator at golden hour" placeholder="blur" sizes="(max-width: 980px) 100vw, 45vw" />
-            </figure>
+            <div className="creators-visual">
+              <PhoneReel
+                img={creator} alt="A creator's Reel" handle="@you" likes="3.2K" comments="96"
+                caption="Golden hour, new collab, same honest me 🌅" className="creators-phone" sizes="(max-width: 980px) 60vw, 22vw"
+              />
+              <div className="notif reveal">
+                <span className="notif-icon" aria-hidden="true">Z</span>
+                <div>
+                  <p className="notif-k">Zariya · now</p>
+                  <p className="notif-t">New collab for you: café launch, paid</p>
+                </div>
+              </div>
+              <div className="notif notif-2 reveal">
+                <span className="notif-icon" aria-hidden="true">₹</span>
+                <div>
+                  <p className="notif-k">Payment · today</p>
+                  <p className="notif-t">Paid on time, as promised</p>
+                </div>
+              </div>
+              <p className="hand creators-hand">this could be you ↗</p>
+            </div>
             <div>
-              <Label n="06">For creators</Label>
+              <Label n="07">For creators</Label>
               <h2 className="reveal">Join the <em>Zariya circle</em></h2>
               <p className="reveal">
                 We work with creators of every size, from 2,000 followers to 2 lakh, who make thoughtful work and care
                 about their community. Fair pay, clear briefs and payments on time, every time.
               </p>
-              <ul className="ticks reveal">
-                <li>Paid and barter collaborations with brands we believe in</li>
-                <li>Invitations to launches, tastings and creator evenings</li>
-                <li>Guidance on rates, pitching and growth</li>
-              </ul>
+              <ol className="c-steps reveal">
+                {creatorSteps.map(([t, d], i) => (
+                  <li key={t}>
+                    <span className="c-num">{String(i + 1).padStart(2, "0")}</span>
+                    <div><h3>{t}</h3><p>{d}</p></div>
+                  </li>
+                ))}
+              </ol>
+              <p className="c-perks reveal">
+                Also: invitations to launches, tastings and creator evenings, and honest advice on rates and pitching.
+              </p>
               <a href="#contact" className="btn btn-outline reveal" data-enquiry="creator">Apply as a creator</a>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="faq" id="faq">
+          <div className="wrap faq-grid">
+            <div>
+              <Label n="08">Questions</Label>
+              <h2 className="reveal">Good to <em>know.</em></h2>
+              <p className="hand faq-note reveal" aria-hidden="true">ask us anything else ↘</p>
+            </div>
+            <div className="faq-list">
+              {faqs.map(([q, a]) => (
+                <details key={q} className="reveal">
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -302,9 +448,10 @@ export default function Home() {
         <section className="contact" id="contact">
           <div className="wrap contact-grid">
             <div className="contact-copy">
-              <Label n="07">Contact</Label>
+              <Label n="09">Contact</Label>
               <h2 className="reveal">Let&apos;s begin <em>a conversation</em></h2>
               <p className="reveal">Tell us a little about your brand or your channel. We reply within one working day.</p>
+              <p className="hand contact-note reveal" aria-hidden="true">we read every one ✎</p>
               <dl className="contact-details reveal">
                 <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
                 <div><dt>Instagram</dt><dd><a href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle}</a></dd></div>
@@ -325,6 +472,7 @@ export default function Home() {
             <span>© {new Date().getFullYear()} Zariya Social</span>
             <nav aria-label="Footer">
               <a href="#services">Services</a>
+              <a href="#faq">FAQ</a>
               <a href="#creators">Creators</a>
               <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
               <a href="#top">Back to top ↑</a>

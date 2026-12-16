@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 const left = [
   { href: "#studio", label: "Studio" },
   { href: "#services", label: "Services" },
+  { href: "#goals", label: "Campaigns" },
   { href: "#why", label: "Why us" },
-  { href: "#sectors", label: "Sectors" },
 ];
 
 export default function Header() {
@@ -54,7 +54,7 @@ export default function Header() {
       </div>
 
       <div className="mobile-menu" aria-hidden={!open}>
-        {[...left, { href: "#creators", label: "Creators" }, { href: "#contact", label: "Start a project" }].map((l) => (
+        {[...left, { href: "#creators", label: "Creators" }, { href: "#faq", label: "FAQ" }, { href: "#contact", label: "Start a project" }].map((l) => (
           <a key={l.href} href={l.href} onClick={close} tabIndex={open ? 0 : -1}>{l.label}</a>
         ))}
         <p>Influencer marketing studio</p>

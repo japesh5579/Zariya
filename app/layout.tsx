@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Caveat, Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -15,6 +15,12 @@ const sans = Jost({
   variable: "--font-sans",
 });
 
+const hand = Caveat({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-hand",
+});
+
 export const metadata: Metadata = {
   title: "Zariya — Influencer Marketing Studio",
   description:
@@ -28,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${hand.variable}`}>
       <body>{children}</body>
     </html>
   );
