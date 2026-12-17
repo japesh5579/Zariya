@@ -47,6 +47,30 @@ const whyPoints = [
     text: "Reach, saves, clicks, codes and visits are all measurable, so you know what each campaign returned." },
 ];
 
+/** Small illustrations for the four "why influence" cards. */
+const whyVisuals = [
+  // Trust, not interruption: an ad people skip vs a creator people listen to
+  <div className="wv-trust" key="t">
+    <p className="wv-ad"><span>Sponsored</span><b>Skip ad ›</b></p>
+    <p className="wv-bubble"><i>@follower</i> ok you convinced me, going this weekend ♥</p>
+  </div>,
+  // The right people: a creator's audience, mostly local
+  <div className="wv-aud" key="a">
+    <div className="wv-faces">{["r", "a", "k", "s", "m", "p"].map((c) => <span key={c}>{c}</span>)}</div>
+    <p><b>Mostly local</b> followers who share the taste</p>
+  </div>,
+  // Content that keeps working: one shoot, many places
+  <div className="wv-reuse" key="r">
+    {["Feed", "Website", "Ads"].map((t) => <span key={t}>{t}</span>)}
+  </div>,
+  // Results you can see: a simple report
+  <div className="wv-report" key="m">
+    {[["Reach", 86], ["Saves", 64], ["Clicks", 48], ["Code uses", 32]].map(([k, v]) => (
+      <p key={k}><span>{k}</span><i style={{ "--w": `${v}%` } as React.CSSProperties} /></p>
+    ))}
+  </div>,
+];
+
 const compare: [string, string][] = [
   ["Creators chosen by follower count", "Creators chosen for audience fit and real engagement"],
   ["A template brief sent to everyone", "A brief written around your brand and your customers"],
@@ -83,8 +107,8 @@ const faqs = [
     "Both, depending on the creator and the product. Barter suits smaller creators and products people love to try; paid work gets you firmer timelines and usage rights. We advise you on each one."],
   ["How do we know it worked?",
     "Every campaign ends with a plain report: reach, views, saves, shares, clicks, and sales through creator codes or links where you sell online. Plus what we would change next time."],
-  ["Do you only work in the tricity?",
-    "We are based in the Chandigarh tricity and know its creators best, but we work with brands and creators anywhere in India."],
+  ["Where do you work?",
+    "With brands and creators anywhere in India. Campaigns can be local to one city or run across several."],
   ["How soon can a campaign go live?",
     "Usually within two to three weeks of our first conversation. If you have a launch or festival date, tell us early and we will plan back from it."],
 ];
@@ -107,7 +131,7 @@ export default function Home() {
           <div className="hero-glow" aria-hidden="true" />
           <div className="wrap hero-grid">
             <div className="hero-content">
-              <p className="eyebrow">Influencer marketing studio · Chandigarh tricity</p>
+              <p className="eyebrow">Influencer marketing studio</p>
               <h1>
                 <Words text="We connect brands with creators" />
                 <em><Words text="people already trust." start={5} /></em>
@@ -133,7 +157,7 @@ export default function Home() {
               />
               <div className="hero-card">
                 <p className="hero-card-k">Creator matched <span>✓</span></p>
-                <p className="hero-card-n">Food &amp; cafés · Tricity</p>
+                <p className="hero-card-n">Food &amp; cafés</p>
                 <dl>
                   <div><dt>Followers</dt><dd>18K</dd></div>
                   <div><dt>Engagement</dt><dd>6.8%</dd></div>
@@ -298,9 +322,10 @@ export default function Home() {
               </p>
             </div>
 
-            <ol className="why-points">
+            <ol className="why-cards">
               {whyPoints.map((w, i) => (
-                <li key={w.title} className="reveal">
+                <li key={w.title} className="why-card reveal">
+                  <div className="wv" aria-hidden="true">{whyVisuals[i]}</div>
                   <span className="why-num">{["i", "ii", "iii", "iv"][i]}</span>
                   <h3>{w.title}</h3>
                   <p>{w.text}</p>
@@ -312,15 +337,21 @@ export default function Home() {
               <div className="wz-head reveal">
                 <h3>Why <em>Zariya</em></h3>
                 <p>The same idea, done with more care.</p>
+                <p className="hand wz-hand" aria-hidden="true">spot the difference →</p>
               </div>
-              <div className="wz-table">
-                <div className="wz-row wz-cols" aria-hidden="true"><span>The usual way</span><span>The Zariya way</span></div>
-                {compare.map(([usual, ours]) => (
-                  <div key={ours} className="wz-row reveal">
-                    <p className="wz-usual">{usual}</p>
-                    <p className="wz-ours">{ours}</p>
-                  </div>
-                ))}
+              <div className="wz-cards">
+                <div className="wz-card wz-card--usual reveal">
+                  <p className="wz-k">The usual way</p>
+                  <ul>
+                    {compare.map(([usual]) => <li key={usual}><span aria-hidden="true">✕</span>{usual}</li>)}
+                  </ul>
+                </div>
+                <div className="wz-card wz-card--ours reveal">
+                  <p className="wz-k">The Zariya way</p>
+                  <ul>
+                    {compare.map(([, ours]) => <li key={ours}><span aria-hidden="true">✓</span>{ours}</li>)}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

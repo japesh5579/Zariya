@@ -17,6 +17,67 @@ const steps = [
     get: "A performance report" },
 ];
 
+/** The thing each step hands over, drawn as a piece of paper. */
+function Paper({ i }: { i: number }) {
+  if (i === 0)
+    return (
+      <div className="paper">
+        <p className="paper-title">Campaign brief</p>
+        <dl className="paper-rows">
+          <div><dt>Goal</dt><dd>More weekend visits</dd></div>
+          <div><dt>Audience</dt><dd>22–35, local</dd></div>
+          <div><dt>Tone</dt><dd>Warm, honest, local</dd></div>
+          <div><dt>Budget</dt><dd>Agreed upfront</dd></div>
+        </dl>
+        <p className="hand paper-hand">signed off ✓</p>
+      </div>
+    );
+  if (i === 1)
+    return (
+      <div className="paper">
+        <p className="paper-title">Creator shortlist</p>
+        <ul className="paper-list">
+          {[["A", "Food & cafés", "great fit"], ["N", "Lifestyle", ""], ["R", "Food & cafés", ""]].map(([a, n, f], k) => (
+            <li key={k}>
+              <span className="paper-av">{a}</span>
+              <span>@creator · {n}</span>
+              {f && (
+                <span className="hand paper-circle">
+                  {f}
+                  <svg viewBox="0 0 120 50" preserveAspectRatio="none"><path d="M10 28C10 8 104 4 112 22C120 42 30 50 8 34" pathLength={1} /></svg>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  if (i === 2)
+    return (
+      <div className="paper">
+        <p className="paper-title">Posting plan</p>
+        <div className="paper-week">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, k) => <span key={k} className="pw-day">{d}</span>)}
+          {["Reel", "", "Story", "", "Reel", "Post", ""].map((t, k) => (
+            <span key={k} className={`pw-cell${t ? " on" : ""}`}>{t}</span>
+          ))}
+        </div>
+        <p className="hand paper-hand">all approved by you</p>
+      </div>
+    );
+  return (
+    <div className="paper">
+      <p className="paper-title">Campaign report</p>
+      <svg className="paper-chart" viewBox="0 0 200 70" preserveAspectRatio="none">
+        <path className="pc-grid" d="M0 69H200M0 46H200M0 23H200" />
+        <path className="pc-line" d="M2 62C30 58 45 50 70 44S110 30 130 24 170 10 198 6" pathLength={1} />
+      </svg>
+      <p className="paper-legend"><span>Reach</span><span>Saves</span><span>Sales</span></p>
+      <p className="hand paper-hand">+ what we&apos;d do next</p>
+    </div>
+  );
+}
+
 /** Four calm columns; a single line above them fills in as you scroll. */
 export default function Process() {
   const root = useRef<HTMLOListElement>(null);
@@ -54,6 +115,7 @@ export default function Process() {
           <h3>{s.title}</h3>
           <p className="step-text">{s.text}</p>
           <div className="step-get">
+            <Paper i={i} />
             <span>You receive</span>
             <p>{s.get}</p>
           </div>
