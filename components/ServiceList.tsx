@@ -61,7 +61,7 @@ export default function ServiceList() {
         <div className="svc-visual reveal" aria-hidden="true">
           {services.map((s, i) => (
             <div key={s.title} className={`svc-phone${i === active ? " on" : ""}`}>
-              <PhoneReel img={s.img} alt="" handle="@yourcreator" likes={["9.1K", "14.2K", "6.3K", "11.7K", "7.8K"][i]} comments={["246", "402", "157", "330", "189"][i]} caption={s.cap} sizes="240px" />
+              <PhoneReel img={s.img} alt="" handle="@yourcreator" likes={["9.1K", "14.2K", "6.3K", "11.7K", "7.8K"][i]} comments={["246", "402", "157", "330", "189"][i]} caption={s.cap} sizes="240px" eager />
             </div>
           ))}
           <p className="svc-chip" key={active}>{services[active].chip}</p>

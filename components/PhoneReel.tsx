@@ -9,14 +9,15 @@ type Props = {
   comments: string;
   className?: string;
   sizes?: string;
+  eager?: boolean;
 };
 
 /** A phone showing an Instagram-style Reel: a sample of the work we make with creators. */
-export default function PhoneReel({ img, alt, handle, caption, likes, comments, className = "", sizes = "260px" }: Props) {
+export default function PhoneReel({ img, alt, handle, caption, likes, comments, className = "", sizes = "260px", eager = false }: Props) {
   return (
     <figure className={`phone ${className}`}>
       <div className="phone-screen">
-        <Image src={img} alt={alt} fill placeholder="blur" sizes={sizes} className="phone-img" />
+        <Image src={img} alt={alt} fill placeholder="blur" sizes={sizes} className="phone-img" loading={eager ? "eager" : undefined} />
         <div className="phone-shade" />
         <div className="phone-top"><span>Reels</span><span aria-hidden="true">◎</span></div>
         <ul className="phone-rail" aria-hidden="true">

@@ -80,8 +80,8 @@ const compare: [string, string][] = [
 ];
 
 const marquee = [
-  "Cafés & dining", "Fashion labels", "Beauty & skincare", "Homes & interiors",
-  "Wellness studios", "Weddings", "Jewellery", "Lifestyle brands",
+  "Creators", "Reels", "Launches", "Real reach", "Cafés & dining", "Fashion labels",
+  "Beauty & skincare", "Collabs", "Weddings", "Lifestyle brands",
 ];
 
 const shifts: [string, string][] = [
@@ -165,6 +165,13 @@ export default function Home() {
                 </dl>
               </div>
               <p className="hand hero-hand">this is what we make ↓</p>
+              <div className="badge">
+                <svg viewBox="0 0 120 120">
+                  <defs><path id="badge-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" /></defs>
+                  <text><textPath href="#badge-circle">real creators ✦ real reach ✦ real trust ✦ </textPath></text>
+                </svg>
+                <span>✦</span>
+              </div>
             </div>
           </div>
           <div className="wrap hero-foot">
@@ -260,11 +267,13 @@ export default function Home() {
         </section>
 
         {/* MARQUEE */}
-        <section className="marquee" aria-label="Sectors we work with">
-          <div className="marquee-track">
-            {[...marquee, ...marquee].map((m, i) => (
-              <span key={i} aria-hidden={i >= marquee.length}>{m}</span>
-            ))}
+        <section className="ribbon-wrap" aria-label="What we make">
+          <div className="ribbon">
+            <div className="marquee-track">
+              {[...marquee, ...marquee].map((m, i) => (
+                <span key={i} aria-hidden={i >= marquee.length}>{m}</span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -313,7 +322,7 @@ export default function Home() {
             <div className="why-intro">
               <div>
                 <Label n="05">Why influence</Label>
-                <h2 className="reveal">People buy from people <em>they trust.</em></h2>
+                <h2 className="reveal">People buy from people <em className="hl">they trust.</em></h2>
               </div>
               <p className="why-lede reveal">
                 An advert asks for attention. A creator people already follow earns it, in their own words, in a feed
@@ -435,7 +444,7 @@ export default function Home() {
             </div>
             <div>
               <Label n="07">For creators</Label>
-              <h2 className="reveal">Join the <em>Zariya circle</em></h2>
+              <h2 className="reveal">Join the <em className="hl">Zariya circle</em></h2>
               <p className="reveal">
                 We work with creators of every size, from 2,000 followers to 2 lakh, who make thoughtful work and care
                 about their community. Fair pay, clear briefs and payments on time, every time.
@@ -485,6 +494,7 @@ export default function Home() {
               <p className="hand contact-note reveal" aria-hidden="true">we read every one ✎</p>
               <dl className="contact-details reveal">
                 <div><dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+                <div><dt>WhatsApp</dt><dd><a href={`tel:+${SITE.whatsapp}`}>{SITE.phone}</a></dd></div>
                 <div><dt>Instagram</dt><dd><a href={SITE.instagram} target="_blank" rel="noopener">{SITE.instagramHandle}</a></dd></div>
               </dl>
             </div>
@@ -506,11 +516,17 @@ export default function Home() {
               <a href="#faq">FAQ</a>
               <a href="#creators">Creators</a>
               <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+              <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
               <a href="#top">Back to top ↑</a>
             </nav>
           </div>
         </div>
       </footer>
+
+      <a className="wa-float" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Zariya, I'd like to know more.")}`} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7a.6.6 0 0 0 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.4-.3-.7-.5Z"/></svg>
+        <span>Chat with us</span>
+      </a>
     </>
   );
 }

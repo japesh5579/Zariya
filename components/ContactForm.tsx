@@ -45,7 +45,7 @@ export default function ContactForm() {
     } else {
       window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`${kind} enquiry — ${d.name}`)}&body=${encodeURIComponent(body)}`;
     }
-    setNote("Thank you. Your message is ready to send.");
+    setNote(SITE.whatsapp ? "WhatsApp is opening with your message. Just press send." : "Thank you. Your message is ready to send.");
   };
 
   const field = (name: string) => `field${invalid.includes(name) ? " invalid" : ""}`;
@@ -90,7 +90,7 @@ export default function ContactForm() {
         <label htmlFor="f-msg">A few words</label>
         <textarea id="f-msg" name="message" rows={3} />
       </div>
-      <button type="submit" className="btn">Send enquiry</button>
+      <button type="submit" className="btn">Send on WhatsApp</button>
       <p className="form-note" role="status" aria-live="polite">{note}</p>
     </form>
   );
